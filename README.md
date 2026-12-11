@@ -2,13 +2,27 @@
 
 Measure how a soft pneumatic actuator bends or changes shape in a video. The Android app runs OpenCV on the device, overlays the detected shape, plots measurements over time, and exports a CSV. You can try it without a camera, a server, or a sensor log.
 
-**[Download the Android APK](https://github.com/yankeezee/soft_robotics_cv/raw/refs/heads/main/bin/ActuatorLab-CV-debug.apk)** · **[Watch the 44-second walkthrough](https://github.com/yankeezee/soft_robotics_cv/raw/refs/heads/main/docs/walkthrough.mp4)** · **[Get the bending test video](https://github.com/yankeezee/soft_robotics_cv/raw/refs/heads/main/examples/bending.mp4)**
+**[Download the Android APK](https://github.com/yankeezee/soft_robotics_cv/raw/refs/heads/main/bin/ActuatorLab-CV-debug.apk)** · **[Get the bending test video](https://github.com/yankeezee/soft_robotics_cv/raw/refs/heads/main/examples/bending.mp4)**
+
+## App demo
+
+Watch the app trace a bending actuator, plot its angle over time, and export measurements to CSV.
+
+<p align="center">
+  <video src="https://github.com/user-attachments/assets/ec071c25-b58d-4924-a744-f2c7ac4ca723" width="320" controls></video>
+</p>
+
+<p align="center"><a href="https://github.com/yankeezee/soft_robotics_cv/raw/refs/heads/main/docs/walkthrough.mp4">Download the walkthrough (MP4, 44 seconds)</a></p>
+
+<details>
+<summary>View screenshots of the app</summary>
 
 <p>
   <img src="docs/home.png" width="30%" alt="Choose a local video or run the built-in synthetic demo">
   <img src="docs/bending.png" width="30%" alt="Blue centerline following a bent actuator at a projected angle of 38.4 degrees">
   <img src="docs/markers.png" width="30%" alt="Four detected markers and a spacing graph with gaps during folding">
 </p>
+</details>
 
 ## Try it on Android
 
@@ -35,8 +49,6 @@ Both clips are silent 720 × 1280 recordings of the bench at 30 fps. The top and
 | [Bending, 6 s](https://github.com/yankeezee/soft_robotics_cv/raw/refs/heads/main/examples/bending.mp4) | The actuator bends and returns to its starting position. Try **Angle** and **Height**. | [25 samples](examples/bending-android.csv), projected angle from 1.1° to 38.7° |
 | [Markers, 8.5 s](https://github.com/yankeezee/soft_robotics_cv/raw/refs/heads/main/examples/markers.mp4) | The round sample folds and some markers disappear. Try **Markers**. | [35 samples](examples/markers-android.csv), all four markers detected in 19 |
 | [Synthetic demo, 8 s](bin/bench-demo.mp4) | Two repeatable expansion cycles with four dark dots. Also bundled in the APK. | Use **Run demo** to process it offline. |
-
-The [walkthrough](docs/walkthrough.mp4) is a screen recording of the Android app importing the bending clip, processing it, playing the samples, switching metrics, and saving the CSV.
 
 ## Read the overlay and measurements
 
