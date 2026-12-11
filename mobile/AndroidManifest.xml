@@ -1,0 +1,19 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.actuatorlab.vision" android:versionCode="3" android:versionName="1.2">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="33"/>
+    <application android:allowBackup="false" android:label="ActuatorLab CV"
+        android:icon="@drawable/icon" android:theme="@android:style/Theme.Material.NoActionBar">
+        <activity android:name=".MainActivity" android:exported="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="content" android:mimeType="video/*"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

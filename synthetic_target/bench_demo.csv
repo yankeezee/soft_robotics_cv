@@ -1,0 +1,8 @@
+t_s,pressure_value,pressure_unit,flow_value,flow_unit,marker,source
+0.0,0,kPa(g),0,L/min,flash_start,synthetic
+0.5,5,kPa(g),0.35,L/min,,synthetic
+1.0,11,kPa(g),0.23,L/min,,synthetic
+1.5,14,kPa(g),0.10,L/min,,synthetic
+2.0,14,kPa(g),0.00,L/min,,synthetic
+2.5,7,kPa(g),,,flash_end,synthetic
+3.0,0,kPa(g),0,L/min,,synthetic

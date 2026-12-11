@@ -1,0 +1,11 @@
+{
+  "width_px": 640,
+  "height_px": 480,
+  "focal_px": 600,
+  "cx_px": 320,
+  "cy_px": 240,
+  "baseline_mm": 80,
+  "min_disparity_px": 1,
+  "max_vertical_error_px": 2,
+  "source": "synthetic"
+}
