@@ -9,16 +9,8 @@ Measure how a soft pneumatic actuator bends or changes shape in a video. The And
 Watch the app trace a bending actuator, plot its angle over time, and export measurements to CSV.
 
 <p align="center">
-  <video src="https://github.com/user-attachments/assets/ec071c25-b58d-4924-a744-f2c7ac4ca723" width="320" controls></video>
-</p>
-
-<details>
-<summary>Watch the full 44-second demo here without signing in (GIF)</summary>
-
-<p align="center">
   <img src="docs/walkthrough.gif" width="360" alt="Full Android demo showing video import, the changing actuator angle, the curved centerline, and CSV export">
 </p>
-</details>
 
 <details>
 <summary>View screenshots of the app</summary>
@@ -29,8 +21,6 @@ Watch the app trace a bending actuator, plot its angle over time, and export mea
   <img src="docs/markers.png" width="30%" alt="Four detected markers and a spacing graph with gaps during folding">
 </p>
 </details>
-
-[Download the walkthrough (MP4, 44 seconds)](https://github.com/yankeezee/soft_robotics_cv/raw/refs/heads/main/docs/walkthrough.mp4)
 
 ## Try it on Android
 
