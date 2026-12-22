@@ -2,7 +2,7 @@
 import argparse
 from csv import DictReader
 from bisect import bisect_left
-from statistics import median
+from statistics import mean, median
 
 
 def read(path):
@@ -34,7 +34,8 @@ def compare(mobile, desktop):
         raise ValueError("No matching body measurements")
     for key, errors in delta.items():
         if errors:
-            print(f"{key}: n={len(errors)}, median absolute difference={median(errors):.3f}, max={max(errors):.3f}")
+            print(f"{key}: n={len(errors)}, median absolute difference={median(errors):.3f}, "
+                  f"max={max(errors):.3f}, mean absolute difference={mean(errors):.3f}")
 
 
 if __name__ == "__main__":

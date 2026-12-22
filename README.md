@@ -1,8 +1,10 @@
 # ActuatorLab CV
 
+**English** · [Русский](README.ru.md)
+
 Measure how a soft pneumatic actuator bends or changes shape in a video. The Android app runs OpenCV on the device, overlays the detected shape, plots measurements over time, and exports a CSV. You can try it without a camera, a server, or a sensor log.
 
-**[Download the Android APK](https://github.com/yankeezee/soft_robotics_cv/raw/refs/heads/main/bin/ActuatorLab-CV-debug.apk)** · **[Get the bending test video](https://github.com/yankeezee/soft_robotics_cv/raw/refs/heads/main/examples/bending.mp4)**
+**[Download the Android APK](https://github.com/yankeezee/soft_robotics_cv/raw/refs/heads/main/bin/ActuatorLab-CV-debug.apk)** · **[Get the bending test video](https://github.com/yankeezee/soft_robotics_cv/raw/refs/heads/main/examples/bending.mp4)** · [Compare angles](#angle-comparison)
 
 ## App demo
 
@@ -48,6 +50,53 @@ Both clips are silent 720 × 1280 recordings of the bench at 30 fps. The top and
 | [Markers, 8.5 s](https://github.com/yankeezee/soft_robotics_cv/raw/refs/heads/main/examples/markers.mp4) | The round sample folds and some markers disappear. Try **Markers**. | [35 samples](examples/markers-android.csv), all four markers detected in 19 |
 | [Synthetic demo, 8 s](bin/bench-demo.mp4) | Two repeatable expansion cycles with four dark dots. Also bundled in the APK. | Use **Run demo** to process it offline. |
 
+## Angle comparison
+
+On [bending.mp4](examples/bending.mp4), the mean absolute difference between Android and Python on the desktop was **0.299°**. The largest difference occurred at the Android request time of **2.983 s**, when Android reported 37.8065° and Python reported 38.42°.
+
+| Metric (25 matched pairs) | Mean | Median | Maximum |
+| --- | ---: | ---: | ---: |
+| Absolute angle difference | **0.299°** | 0.273° | **0.614°** |
+
+![The two angle curves nearly overlap as the actuator bends to about 38° and returns. The lower plot shows each absolute difference and the mean of 0.299°.](docs/angle-comparison-en.png)
+
+[The comparison script](mobile/compare.py) matches each [Android request](examples/bending-android.csv) (`requested_s`) to the nearest of 180 frames processed by Python (`video_s`). The timestamps differ by at most 16.7 ms. Both curves use the Android request time. The lower plot shows the absolute difference between the two `orientation_deg` values in each pair.
+
+<details>
+<summary>View all 25 pairs with timestamps and angles</summary>
+
+| Android request (s) | Python frame (s) | Android (°) | Python (°) | Absolute difference (°) |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.000 | 0.000 | 1.6366 | 1.64 | 0.0034 |
+| 0.249 | 0.233 | 1.6366 | 1.64 | 0.0034 |
+| 0.497 | 0.500 | 1.6366 | 1.91 | 0.2734 |
+| 0.746 | 0.733 | 1.6366 | 1.91 | 0.2734 |
+| 0.994 | 1.000 | 1.6366 | 2.18 | 0.5434 |
+| 1.243 | 1.233 | 1.9092 | 2.18 | 0.2708 |
+| 1.492 | 1.500 | 16.2849 | 15.69 | 0.5949 |
+| 1.740 | 1.733 | 28.8866 | 29.05 | 0.1634 |
+| 1.989 | 2.000 | 35.2354 | 35.54 | 0.3046 |
+| 2.238 | 2.233 | 37.4762 | 37.17 | 0.3062 |
+| 2.486 | 2.500 | 37.3332 | 37.33 | 0.0032 |
+| 2.735 | 2.733 | 38.4181 | 38.42 | 0.0019 |
+| 2.983 | 2.967 | 37.8065 | 38.42 | **0.6135** |
+| 3.232 | 3.233 | 38.1136 | 37.81 | 0.3036 |
+| 3.481 | 3.467 | 38.4181 | 38.42 | 0.0019 |
+| 3.729 | 3.733 | 38.4181 | 38.42 | 0.0019 |
+| 3.978 | 3.967 | 38.6598 | 38.42 | 0.2398 |
+| 4.226 | 4.233 | 38.6598 | 38.42 | 0.2398 |
+| 4.475 | 4.467 | 3.9647 | 3.37 | 0.5947 |
+| 4.724 | 4.733 | 2.7525 | 2.20 | 0.5525 |
+| 4.972 | 4.967 | 2.7525 | 2.75 | 0.0025 |
+| 5.221 | 5.233 | 1.9092 | 2.45 | 0.5408 |
+| 5.469 | 5.467 | 1.9092 | 2.45 | 0.5408 |
+| 5.718 | 5.733 | 1.0912 | 1.64 | 0.5488 |
+| 5.967 | 5.967 | 1.0912 | 1.64 | 0.5488 |
+
+</details>
+
+These results measure agreement between the two implementations on this clip. Assessing physical accuracy requires an independent, calibrated reference.
+
 ## Read the overlay and measurements
 
 - **Orange outline** shows the visible silhouette below the fixture. Height and width are the dimensions of its axis-aligned bounding box. Area counts pixels inside the filled contour.
@@ -73,7 +122,7 @@ python -m pip install -r requirements-cv.txt
 python tools/bench_deformation.py examples - output
 ```
 
-Choose a **new output directory** on each run. Each clip produces `geometry.csv`, `overlay.mp4`, `review.png`, and `summary.json`. The top-level `summary.json` lists detection counts. The two example videos contain 180 and 255 frames respectively.
+Choose a **new output directory** on each run. Each clip produces `geometry.csv`, `overlay.mp4`, `review.png`, `deformation.png`, and `summary.json`. The top-level `summary.json` lists detection counts. The two example videos contain 180 and 255 frames respectively.
 
 For an instrumented experiment, replace `-` with a directory of matching Arduino `.teleplot` logs and supply the original video with audio.
 
@@ -81,7 +130,7 @@ For an instrumented experiment, replace `-` with a directory of matching Arduino
 python tools/bench_deformation.py my_videos my_logs experiment_01
 ```
 
-The desktop pipeline compares acoustic clicks with relay timestamps. When the clock fit passes its checks, it adds synchronized pressure and flow data, cycle summaries, and a deformation plot. The Android app analyzes video geometry only.
+The desktop pipeline compares acoustic clicks with relay timestamps. When the clock fit passes its checks, it adds synchronized pressure and flow data and cycle summaries. The Android app analyzes video geometry only.
 
 ## Build the APK
 
@@ -95,17 +144,29 @@ The [build script](mobile/build.sh) downloads OpenCV 4.12.0 from Maven Central, 
 
 ## Check the results
 
+After running the [Python analysis](#run-the-python-analysis), use the following commands to reproduce the [angle comparison](#angle-comparison) and check marker spacing. The `orientation_deg` line for the bending clip reports the angle differences in degrees.
+
+```sh
+python mobile/compare.py examples/bending-android.csv output/bending/geometry.csv
+python mobile/compare.py examples/markers-android.csv output/markers/geometry.csv
+```
+
+The median absolute difference was 0 px for height on the bending clip (25 pairs) and 0 px for marker spacing on the marker clip (19 pairs).
+
+Run the automated tests below. The last command requires the OpenCV AAR cached by the APK build and `java` and `javac` on `PATH`.
+
 ```sh
 python -m unittest discover
 python tools/test_bench_deformation.py
 python tools/test_membrane_regions.py
-python mobile/compare.py examples/bending-android.csv output/bending/geometry.csv
-python mobile/compare.py examples/markers-android.csv output/markers/geometry.csv
-# Requires the OpenCV AAR cached by the build and java/javac on PATH
 python mobile/tests/check_centerline.py examples/bending.mp4
 ```
 
-On the supplied bending clip, the median absolute difference between Android and the nearest desktop frame was 0 px for height and 0.273° for angle across 25 samples. On the marker clip, the median absolute difference in spacing was 0 px across 19 matched samples. This comparison checks agreement between implementations. Physical accuracy requires a calibrated reference.
+## AI use during development
+
+We used OpenAI Codex, an AI coding assistant, throughout development to help design the measurement algorithm, write and debug the Android and Python code, create tests, compare results across platforms, and prepare this README.
+
+Neither implementation uses an AI model to measure angles. Both use OpenCV to extract the actuator silhouette, then calculate the projected angle with `atan2(dx, dy)` from the horizontal and vertical offsets of the tip relative to the fixture.
 
 ## Source guide
 
